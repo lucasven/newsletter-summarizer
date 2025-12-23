@@ -1,0 +1,40 @@
+[project]
+name = "newsletter-summarizer"
+version = "0.1.0"
+description = "Summarize newsletter emails from Outlook using OpenRouter's Gemini model"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Lucas Venturella" }]
+license = { text = "MIT" }
+keywords = ["newsletter", "email", "summarizer", "ai", "streamlit", "outlook"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "html2text>=2024.2.26",
+    "msal>=1.26.0",
+    "streamlit>=1.28.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lucasven/newsletter-summarizer"
+Repository = "https://github.com/lucasven/newsletter-summarizer"
+Issues = "https://github.com/lucasven/newsletter-summarizer/issues"
+
+[project.scripts]
+summarize-newsletter = "newsletter_summarizer.cli:main"
+newsletter-ui = "newsletter_summarizer.app:run_streamlit"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["newsletter_summarizer"]
